@@ -19,15 +19,11 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	db.AutoMigrate(
-		&models.URL{},
-		&models.ClickEvent{},
-	)
-
-	db.AutoMigrate(
-		&models.URL{},
-		&models.ClickEvent{},
-	)
+	
+	if err := db.AutoMigrate(&models.URL{}, &models.ClickEvent{}); err != nil {
+		log.Fatal(err)
+	}
+	
 	clickQueue := worker.NewClickEventQueue(1000)
 
 	worker.StartClickWorker(db, clickQueue)
