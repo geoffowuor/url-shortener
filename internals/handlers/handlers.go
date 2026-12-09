@@ -175,6 +175,10 @@ func (h *URLHandler) GenerateQR(c fiber.Ctx) error {
 
 	c.Set("Content-Type", "image/png")
 	c.Status(fiber.StatusOK)
-	c.Write(png)
+	if _err := c.Send(png); _err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+			"error": "failed to send QR code",
+		})
+	}
 	return nil
 }
